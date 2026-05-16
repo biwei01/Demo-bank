@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Demo Bank - Receipt</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        function loadReceipt() {
+            const url = new URL(window.location.href);
+            document.getElementById("name").innerText = url.searchParams.get("name") || "N/A";
+            document.getElementById("amount").innerText = "$" + (url.searchParams.get("amount") || "0");
+            document.getElementById("note").innerText = url.searchParams.get("note") || "None";
+        }
+    </script>
+</head>
+<body onload="loadReceipt()">
+<header>DEMO RECEIPT — NOT REAL</header>
+<div class="container">
+    <div class="card">
+        <h2>Transfer Receipt</h2>
+        <p><strong>Recipient:</strong> <span id="name"></span></p>
+        <p><strong>Amount:</strong> <span id="amount"></span></p>
+        <p><strong>Note:</strong> <span id="note"></span></p>
+        <p style="color:red; margin-top:20px;">This is a DEMO-ONLY mock receipt.</p>
+    </div>
+    <a class="button" href="index.html">Back to Dashboard</a>
+</div>
+</body>
+</html>
